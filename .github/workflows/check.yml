@@ -1,0 +1,11 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  asset-versions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CSS and JS references carry the current content hash
+        run: python3 tools/version-assets.py --check

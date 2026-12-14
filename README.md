@@ -25,6 +25,18 @@ python3 -m http.server 5201
 
 Then open <http://localhost:5201>. Paths are root-relative, so serve the repository root.
 
+## Caching
+
+GitHub Pages lets browsers cache files for 10 minutes. The pages therefore load CSS and JS with a content hash
+(`site.css?v=…`), so a deploy never pairs new HTML with an old stylesheet. After changing anything in
+`assets/css` or `assets/js`, run:
+
+```sh
+python3 tools/version-assets.py
+```
+
+The `Check` workflow fails on a push where this was forgotten.
+
 ## Screenshots
 
 `tools/screenshots` takes the screenshots from the app's frontend running against its in-memory mock backend,
