@@ -94,7 +94,9 @@ function renderChangelog(container, releases, limit) {
       dateTime: r.published_at,
       textContent: fmtDate(r.published_at),
     });
-    summary.append(tag, date);
+    const row = Object.assign(document.createElement("span"), { className: "sum" }); // see .sum in site.css
+    row.append(tag, date);
+    summary.append(row);
     const body = document.createElement("div");
     body.className = "release-body";
     body.innerHTML = r.body_html || "<p>No release notes.</p>"; // rendered and sanitized by GitHub

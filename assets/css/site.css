@@ -118,7 +118,9 @@ h2 .mono { color: var(--accent); font-size: 1em; }
 .os:hover { border-color: var(--border-strong); }
 .os[open] { border-color: var(--border-strong); }
 .os.is-current[open] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-ring); }
-.os summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 18px 22px; }
+/* Safari ignores display:flex on <summary>, so the flex row is a .sum span inside it. */
+.os summary { display: block; list-style: none; cursor: pointer; padding: 18px 22px; }
+.os .sum { display: flex; align-items: center; gap: 14px; }
 .os summary::-webkit-details-marker { display: none; }
 .os summary svg { width: 20px; height: 20px; flex: none; color: var(--text-muted); }
 .os[open] summary svg { color: var(--accent); }
@@ -149,10 +151,11 @@ h2 .mono { color: var(--accent); font-size: 1em; }
 
 /* ---- changelog ---- */
 .release { border: 1px solid var(--border); border-radius: var(--radius); background: var(--chrome); margin-bottom: 10px; }
-.release summary { cursor: pointer; list-style: none; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+.release summary { display: block; cursor: pointer; list-style: none; padding: 16px 20px; }
+.release .sum { display: flex; align-items: center; gap: 12px; }
 .release summary::-webkit-details-marker { display: none; }
-.release summary::before { content: ">"; color: var(--text-dim); font-family: var(--font-mono); transition: transform .15s; width: 10px; }
-.release[open] summary::before { transform: rotate(90deg); color: var(--accent); }
+.release .sum::before { content: ">"; color: var(--text-dim); font-family: var(--font-mono); transition: transform .15s; width: 10px; }
+.release[open] .sum::before { transform: rotate(90deg); color: var(--accent); }
 .release-tag { font: 500 15px var(--font-mono); color: var(--text-bright); }
 .release-date { margin-left: auto; color: var(--text-dim); font-size: 13px; }
 .release-body { padding: 0 24px 20px 42px; color: var(--text-muted); font-size: 14.5px; max-height: 560px; overflow: auto; }
@@ -167,11 +170,11 @@ h2 .mono { color: var(--accent); font-size: 1em; }
 /* ---- FAQ ---- */
 .faq { display: flex; flex-direction: column; gap: 8px; max-width: 880px; margin-top: 36px; }
 .qa { border: 1px solid var(--border); border-radius: var(--radius); background: var(--chrome); }
-.qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 20px; }
+.qa summary { display: block; list-style: none; cursor: pointer; padding: 16px 20px; }
 .qa summary::-webkit-details-marker { display: none; }
-.qa summary::before { content: ">"; color: var(--text-dim); font-family: var(--font-mono); transition: transform .15s; width: 10px; flex: none; }
-.qa[open] summary::before { transform: rotate(90deg); color: var(--accent); }
-.qa h3 { margin: 0; font: 500 15px/1.4 var(--font-mono); color: var(--text-bright); }
+.qa h3::before { content: ">"; color: var(--text-dim); font-family: var(--font-mono); transition: transform .15s; width: 10px; flex: none; }
+.qa[open] h3::before { transform: rotate(90deg); color: var(--accent); }
+.qa h3 { display: flex; align-items: baseline; gap: 12px; margin: 0; font: 500 15px/1.4 var(--font-mono); color: var(--text-bright); }
 .qa p { margin: 0; padding: 0 24px 18px 42px; color: var(--text-muted); max-width: 760px; }
 
 /* ---- open source ---- */
@@ -195,7 +198,8 @@ footer .brand img { width: 20px; height: 20px; }
   .hero { padding-top: 48px; }
   .hero .wrap { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr; }
-  .os summary { flex-wrap: wrap; gap: 4px 12px; padding: 16px 18px; }
+  .os summary { padding: 16px 18px; }
+  .os .sum { flex-wrap: wrap; gap: 4px 12px; }
   .os .req { order: 5; flex-basis: 100%; padding-left: 32px; }
   .os-name { min-width: 0; }
   .os-body { padding: 4px 18px 18px; }
