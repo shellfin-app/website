@@ -10,7 +10,7 @@
 :root {
   --bg: #14161B; --panel: #171A20; --chrome: #0F1115; --backdrop: #0B0C0F;
   --border: #262A33; --border-subtle: #1F232B; --border-strong: #3A4150;
-  --text: #D7DCE4; --text-bright: #F2F4F8; --text-muted: #9AA2B1; --text-dim: #6B7385;
+  --text: #D7DCE4; --text-bright: #F2F4F8; --text-muted: #9AA2B1; --text-dim: #808796;
   --accent: #4FD1C5; --accent-fg: #0F1115; --accent-bg: #16302E; --accent-ring: rgba(79, 209, 197, .15);
   --ok: #4ADE80; --warn: #E5C07B; --link: #8AB4F8;
   --font-ui: "Inter", system-ui, sans-serif;
@@ -160,8 +160,19 @@ h2 .mono { color: var(--accent); font-size: 1em; }
 .release-body h3 { color: var(--text-bright); font: 500 13px var(--font-mono); text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 6px; }
 .release-body ul { padding-left: 18px; margin: 0; }
 .release-body li { margin: 6px 0; }
+.release-body a, .qa a, .row p a { text-decoration: underline; text-underline-offset: 2px; }
 .release-body code { background: var(--panel); border: 1px solid var(--border-subtle); padding: 0 4px; border-radius: 3px; color: var(--text); }
 .changelog-foot { margin-top: 18px; font-size: 14px; }
+
+/* ---- FAQ ---- */
+.faq { display: flex; flex-direction: column; gap: 8px; max-width: 880px; margin-top: 36px; }
+.qa { border: 1px solid var(--border); border-radius: var(--radius); background: var(--chrome); }
+.qa summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 16px 20px; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::before { content: ">"; color: var(--text-dim); font-family: var(--font-mono); transition: transform .15s; width: 10px; flex: none; }
+.qa[open] summary::before { transform: rotate(90deg); color: var(--accent); }
+.qa h3 { margin: 0; font: 500 15px/1.4 var(--font-mono); color: var(--text-bright); }
+.qa p { margin: 0; padding: 0 24px 18px 42px; color: var(--text-muted); max-width: 760px; }
 
 /* ---- open source ---- */
 .oss { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }

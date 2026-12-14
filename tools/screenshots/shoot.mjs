@@ -4,7 +4,7 @@
 //   2. Here:            npm install && npx playwright install chromium && npm run shoot
 //
 // APP_URL overrides the dev server address. The UI language comes from the browser locale (en-US).
-// Output: ../../assets/img/screenshots/*.webp at 2x (the page lays them out at 1440x900 CSS pixels or less).
+// Output: ../../assets/img/screenshots/<name>.webp at 2x and <name>-1x.webp at 1x.
 import { chromium } from "playwright";
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -30,22 +30,32 @@ async function open(query = "") {
   return page;
 }
 
-// Chromium only writes PNG and JPEG screenshots; its canvas encodes WebP.
+// Chromium only writes PNG and JPEG screenshots; its canvas encodes WebP. Writes <name>.webp (2x) and
+// <name>-1x.webp (half size) for the page's srcset.
 async function save(page, name, clip) {
   const png = await page.screenshot({ clip });
   const conv = await browser.newPage();
-  const dataUrl = await conv.evaluate(async ([b64, q]) => {
+  const urls = await conv.evaluate(async ([b64, q]) => {
     const img = new Image();
     img.src = `data:image/png;base64,${b64}`;
     await img.decode();
-    const c = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
-    c.getContext("2d").drawImage(img, 0, 0);
-    return c.toDataURL("image/webp", q);
+    return [1, 0.5].map((scale) => {
+      const c = Object.assign(document.createElement("canvas"), {
+        width: Math.round(img.width * scale),
+        height: Math.round(img.height * scale),
+      });
+      const ctx = c.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      return c.toDataURL("image/webp", q);
+    });
   }, [png.toString("base64"), QUALITY]);
   await conv.close();
-  const buf = Buffer.from(dataUrl.split(",")[1], "base64");
-  await writeFile(`${OUT}${name}.webp`, buf);
-  console.log(`${name}.webp  ${(buf.length / 1024).toFixed(0)} KiB`);
+  for (const [suffix, url] of [["", urls[0]], ["-1x", urls[1]]]) {
+    const buf = Buffer.from(url.split(",")[1], "base64");
+    await writeFile(`${OUT}${name}${suffix}.webp`, buf);
+    console.log(`${name}${suffix}.webp  ${(buf.length / 1024).toFixed(0)} KiB`);
+  }
 }
 
 async function shot(name, fn) {
