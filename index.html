@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shellfin — open-source SSH client with terminal, SFTP and editor</title>
+<meta name="description" content="Shellfin is a free, open-source desktop SSH client for Windows, macOS and Linux: connections in tabs, terminals, an SFTP file tree and a conflict-safe editor in one window.">
+<link rel="canonical" href="https://shellfin.app/">
+<meta name="theme-color" content="#0F1115">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shellfin">
+<meta property="og:title" content="Shellfin — open-source SSH client">
+<meta property="og:description" content="Terminals, an SFTP file tree and a conflict-safe editor in one window. Windows, macOS and Linux.">
+<meta property="og:url" content="https://shellfin.app/">
+<meta property="og:image" content="https://shellfin.app/assets/img/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://api.github.com" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Shellfin",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows 10, Windows 11, macOS 11+, Linux",
+  "description": "Open-source desktop SSH client with terminals, an SFTP file tree and a built-in editor.",
+  "url": "https://shellfin.app/",
+  "downloadUrl": "https://github.com/shellfin-app/shellfin/releases/latest",
+  "license": "https://github.com/shellfin-app/shellfin#license",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="24" height="24">Shellfin</a>
+  <nav aria-label="Sections"><a href="#features">Features</a><a href="#tour">Tour</a><a href="#download">Download</a><a href="#changelog">Changelog</a></nav>
+  <span class="spacer"></span>
+  <a class="gh" href="https://github.com/shellfin-app/shellfin"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+</div></div>
+
+<main id="main">
+<header class="hero"><div class="wrap">
+  <div class="hero-text">
+    <span class="pill"><b data-version>latest</b> · open source · MIT or Apache-2.0</span>
+    <h1>The SSH client that keeps <em>terminal, files and editor</em> in one window</h1>
+    <p class="lead">Shellfin opens your servers in tabs, each with its terminals, an SFTP file tree and a built-in editor that won't overwrite changes made on the server. Free and open source.</p>
+    <div class="cta">
+      <a class="btn btn-primary" data-primary-download data-asset="win-x64" href="https://github.com/shellfin-app/shellfin/releases/latest">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        <span>Download for <span data-os-label>your system</span></span></a>
+      <a class="btn btn-ghost" href="#download">All platforms</a>
+    </div>
+    <p class="meta">Windows x64 &amp; ARM64 · macOS Apple Silicon · Linux x64<span data-release-date-wrap hidden> · released <span data-release-date>recently</span></span></p>
+  </div>
+  <div class="shot"><img src="/assets/img/screenshots/workspace.webp" width="2880" height="1800" alt="Shellfin with a connection open: bookmarks, the SFTP file tree, a YAML file in the editor and a terminal" fetchpriority="high"></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow">features</div>
+  <h2>Everything you do over SSH, without the window juggling</h2>
+  <p class="sub">One connection, one tab: terminals, the remote file tree and the editor share the same session.</p>
+  <div class="grid">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><h3>Tabs and terminals</h3><p>Many connections at once and several terminals per connection, direct or through ProxyJump hops. Auto-reconnect keeps scrollback and open files.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><h3>SFTP file tree</h3><p>Browse large folders quickly, upload and download by drag and drop, download whole folders, limit bandwidth.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3>Conflict-safe editor</h3><p>CodeMirror 6 with syntax highlighting. Saves are atomic and stop when the file changed on the server.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Your ~/.ssh/config</h3><p>Hosts, Include files and Host * defaults appear next to your own bookmarks, with groups, tags and colours.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Host keys verified</h3><p>Every server is checked against known_hosts. New and changed keys show their fingerprint before you trust them.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></div><h3>Secrets in the OS keychain</h3><p>Saved passwords go only to the system keychain, bound to their server. Key files, ssh-agent and 2FA work too.</p></div>
+  </div>
+</div></section>
+
+<section id="tour"><div class="wrap">
+  <div class="eyebrow">tour</div>
+  <h2>Built for the way you already work</h2>
+  <p class="sub">Shellfin reads the SSH setup you already have and stays out of your way.</p>
+
+  <div class="row">
+    <div class="txt"><div class="eyebrow">home</div><h3>Connect in one keystroke</h3>
+      <p>Type a bookmark or <code>user@host:port</code> and press Enter. Recent connections remember their folder and terminals.</p>
+      <ul><li>Bookmarks with groups, colours and tags</li><li>Import and export as JSON or OpenSSH config</li><li>Optionally reopen the previous connections on start</li></ul></div>
+    <figure class="frame"><img src="/assets/img/screenshots/home.webp" width="2880" height="1800" loading="lazy" alt="Home screen with quick connect, recent connections and the SSH config, agent and known_hosts summary"></figure>
+  </div>
+
+  <div class="row flip">
+    <div class="txt"><div class="eyebrow">security</div><h3>Know which server you're talking to</h3>
+      <p>A first connection or a changed host key stops and asks, with the fingerprint to compare. Nothing is trusted silently.</p>
+      <ul><li>Checks ~/.ssh/known_hosts on every connection</li><li>Key files, ssh-agent and Pageant, password and 2FA</li><li>Passwords stored only in the OS keychain</li></ul></div>
+    <figure class="frame"><img src="/assets/img/screenshots/hostkey.webp" width="1560" height="1160" loading="lazy" alt="Dialog asking to confirm the host key fingerprint of a server on first connection"></figure>
+  </div>
+
+  <div class="row">
+    <div class="txt"><div class="eyebrow">editor</div><h3>Edit remote files without fear</h3>
+      <p>If the file changed on the server after you opened it, Shellfin shows both versions before anything is written.</p>
+      <ul><li>Atomic saves that keep permissions and owner</li><li>Non-UTF-8 encodings and line endings</li><li>Saves made while offline run after reconnecting</li></ul></div>
+    <figure class="frame"><img src="/assets/img/screenshots/conflict.webp" width="1680" height="1320" loading="lazy" alt="Save conflict dialog showing the lines that differ between the server and the local version"></figure>
+  </div>
+
+  <div class="row flip">
+    <div class="txt"><div class="eyebrow">keyboard</div><h3>A command palette for everything</h3>
+      <p>Hosts, files and commands behind <code>Ctrl K</code>. Shortcuts work on any keyboard layout.</p>
+      <ul><li>Dark, light or system theme and six accent colours</li><li>English and Ukrainian, five more languages in beta</li></ul></div>
+    <figure class="frame"><img src="/assets/img/screenshots/palette.webp" width="1560" height="800" loading="lazy" alt="Command palette filtered to connection commands"></figure>
+  </div>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <div class="eyebrow">download</div>
+  <h2>Get Shellfin <span class="mono" data-version></span></h2>
+  <p class="sub">These links always point to the latest release on GitHub. Shellfin then updates itself with signed updates, and only with your OK.</p>
+  <div class="dl">
+    <details class="os" name="platform" data-os-card="win">
+      <summary><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.3L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg><span class="os-name">Windows</span><span class="req">Windows 10 and 11 · x64, ARM64</span><span class="tag">your system</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="os-body">
+        <div class="files">
+        <a class="file" data-asset="win-x64" href="https://github.com/shellfin-app/shellfin/releases/latest"><span class="arrow" aria-hidden="true">↓</span><span class="file-name">Installer<small>x64 · .exe</small></span><span data-size></span></a>
+        <a class="file" data-asset="win-arm64" href="https://github.com/shellfin-app/shellfin/releases/latest"><span class="arrow" aria-hidden="true">↓</span><span class="file-name">Installer<small>ARM64 · .exe</small></span><span data-size></span></a>
+        </div>
+        <p class="note">Installs per user, no administrator rights needed.</p>
+      </div>
+    </details>
+    <details class="os" name="platform" data-os-card="mac">
+      <summary><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.8-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span class="os-name">macOS</span><span class="req">macOS 11 or later · Apple Silicon</span><span class="tag">your system</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="os-body">
+        <div class="files">
+        <a class="file" data-asset="mac-arm64" href="https://github.com/shellfin-app/shellfin/releases/latest"><span class="arrow" aria-hidden="true">↓</span><span class="file-name">Disk image<small>Apple Silicon · .dmg</small></span><span data-size></span></a>
+        </div>
+        <p class="or">or with Homebrew</p>
+        <div class="cmd"><code><span class="p" aria-hidden="true">$ </span>brew install --cask shellfin-app/tap/shellfin</code><button type="button" class="copy" data-copy="brew install --cask shellfin-app/tap/shellfin" aria-label="Copy the Homebrew command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg><span data-copy-label>Copy</span></button></div>
+        <p class="note">Intel Macs are not supported.</p>
+      </div>
+    </details>
+    <details class="os" name="platform" data-os-card="linux">
+      <summary><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c-2.2 0-3.6 1.9-3.6 4.6 0 1.3.3 2.2-.5 3.5C6.6 12 5 14 5 16.6c0 .8.2 1.5.5 2-.7.4-1.4 1-1.2 1.8.3 1 2 .9 3.3 1.3 1 .3 1.8.9 2.6.9 1 0 1.4-.6 1.8-.6s.8.6 1.8.6c.8 0 1.6-.6 2.6-.9 1.3-.4 3-.3 3.3-1.3.2-.8-.5-1.4-1.2-1.8.3-.5.5-1.2.5-2 0-2.6-1.6-4.6-2.9-6.5-.8-1.3-.5-2.2-.5-3.5C15.6 3.9 14.2 2 12 2z"/></svg><span class="os-name">Linux</span><span class="req">x64 · needs WebKitGTK 4.1</span><span class="tag">your system</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="os-body">
+        <div class="files">
+        <a class="file" data-asset="linux-appimage" href="https://github.com/shellfin-app/shellfin/releases/latest"><span class="arrow" aria-hidden="true">↓</span><span class="file-name">AppImage<small>updates itself</small></span><span data-size></span></a>
+        <a class="file" data-asset="linux-deb" href="https://github.com/shellfin-app/shellfin/releases/latest"><span class="arrow" aria-hidden="true">↓</span><span class="file-name">.deb<small>Debian, Ubuntu</small></span><span data-size></span></a>
+        <a class="file" data-asset="linux-rpm" href="https://github.com/shellfin-app/shellfin/releases/latest"><span class="arrow" aria-hidden="true">↓</span><span class="file-name">.rpm<small>Fedora, openSUSE</small></span><span data-size></span></a>
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="dl-foot">
+    <a href="https://github.com/shellfin-app/shellfin#install">Install notes and first start</a>
+    <a data-sums href="https://github.com/shellfin-app/shellfin/releases/latest">SHA256SUMS</a>
+    <a href="https://github.com/shellfin-app/shellfin/releases">All releases</a>
+  </div>
+</div></section>
+
+<section id="changelog"><div class="wrap">
+  <div class="eyebrow">changelog</div>
+  <h2>What's new</h2>
+  <p class="sub">Release notes of the latest versions, straight from GitHub Releases.</p>
+  <div id="releases" aria-live="polite"><p class="muted">Loading release notes…</p></div>
+  <p class="changelog-foot"><a href="https://github.com/shellfin-app/shellfin/blob/main/CHANGELOG.md">Full changelog on GitHub →</a></p>
+</div></section>
+
+<section id="open-source"><div class="wrap oss">
+  <div>
+    <div class="eyebrow">open source</div>
+    <h2>Free, open and built in the open</h2>
+    <p class="sub">Dual-licensed under MIT or Apache-2.0. Read the code, report a problem, improve a translation or send a pull request.</p>
+    <div class="cta"><a class="btn btn-ghost" href="https://github.com/shellfin-app/shellfin">Star on GitHub</a><a class="btn btn-ghost" href="https://github.com/shellfin-app/shellfin/issues">Report an issue</a></div>
+  </div>
+  <div class="stack" aria-label="Built with"><span class="chip">Tauri 2</span><span class="chip">Rust</span><span class="chip">russh</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">xterm.js</span><span class="chip">CodeMirror 6</span></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="20" height="20">Shellfin</a>
+  <span>MIT OR Apache-2.0</span>
+  <span class="spacer"></span>
+  <a href="https://github.com/shellfin-app/shellfin">GitHub</a>
+  <a href="https://github.com/shellfin-app/shellfin/blob/main/SECURITY.md">Security</a>
+  <a href="https://github.com/shellfin-app/shellfin/blob/main/CONTRIBUTING.md">Contributing</a>
+</div></footer>
+
+<script type="module">
+  import { init } from "/assets/js/releases.js";
+  import { initCopyButtons } from "/assets/js/copy.js";
+  init({ changelog: document.getElementById("releases") });
+  initCopyButtons();
+</script>
+</body>
+</html>
